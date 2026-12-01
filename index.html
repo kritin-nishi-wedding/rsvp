@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kritin &amp; Nishi Wedding – Travel RSVP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #124738;      /* Deep Emerald */
+      --primary-dark: #0b3025;
+      --accent: #c9a45c;       /* Champagne Gold */
+      --bg: #f8f5ee;           /* Warm Ivory */
+      --card: #ffffff;
+      --text: #222825;
+      --muted: #5f6b66;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(18, 71, 56, 0.12);
+      border: 1px solid rgba(201, 164, 92, 0.4);
+    }
+
+    header {
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 38px 24px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ebd399;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .event-meta {
+      font-size: 14px;
+      color: #edf5f1;
+      opacity: 0.94;
+      margin-bottom: 4px;
+    }
+
+    .venue-meta {
+      font-size: 13.5px;
+      color: #ebd399;
+      font-weight: 500;
+    }
+
+    .dest-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(235, 211, 153, 0.5);
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #fff8e7;
+    }
+
+    form {
+      padding: 28px 24px 32px;
+    }
+
+    .intro {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d5dcd8;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(18, 71, 56, 0.1);
+    }
+
+    .fixed-box {
+      background: #f5f2e9;
+      color: var(--primary);
+      font-weight: 600;
+      border: 1px dashed var(--accent);
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-option {
+      position: relative;
+    }
+
+    .mode-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mode-option span {
+      display: block;
+      text-align: center;
+      padding: 11px;
+      border: 1.5px solid #d5dcd8;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-option input:checked + span {
+      border-color: var(--primary);
+      background: #eef6f3;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    button[type="submit"]:hover { background: var(--primary-dark); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #thankYou {
+      display: none;
+      text-align: center;
+      padding: 46px 24px;
+    }
+
+    #thankYou h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--primary);
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    #thankYou p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .reset-btn {
+      padding: 10px 20px;
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Wedding Travel RSVP</div>
+      <h1>Kritin &amp; Nishi</h1>
+      <div class="event-meta">24 &amp; 25 February 2027</div>
+      <div class="venue-meta">AAYANA Resort, Hyderabad</div>
+      <div class="dest-badge">Final Destination: Hyderabad</div>
+    </header>
+
+    <form id="rsvpForm">
+      <p class="intro">We are delighted to welcome you! Please share your travel details below so we can coordinate your pickup comfortably.</p>
+
+      <input type="hidden" name="destination" value="Hyderabad" />
+      <input type="hidden" id="arrivalPoint" name="arrivalPoint" value="" />
+
+      <div class="field">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="field">
+        <label for="phone">WhatsApp / Mobile Number *</label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required />
+      </div>
+
+      <div class="field">
+        <label for="headCount">Head Count (Total Guests) *</label>
+        <input type="number" id="headCount" name="headCount" min="1" max="30" placeholder="e.g., 4" required />
+      </div>
+
+      <div class="field">
+        <label for="startLocation">Starting Location (City) *</label>
+        <input type="text" id="startLocation" name="startLocation" placeholder="e.g., Vijayawada, Bengaluru, Mumbai" required />
+      </div>
+
+      <div class="field">
+        <label for="startDateTime">Starting Date &amp; Time *</label>
+        <input type="datetime-local" id="startDateTime" name="startDateTime" required />
+      </div>
+
+      <div class="field">
+        <label>Mode of Travel *</label>
+        <div class="mode-group">
+          <label class="mode-option">
+            <input type="radio" name="travelMode" value="Train" required />
+            <span>Train</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="travelMode" value="Flight" required />
+            <span>Flight</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field hidden" id="stationField">
+        <label for="stationSelect">Reaching Station in Hyderabad *</label>
+        <select id="stationSelect">
+          <option value="">-- Select Railway Station --</option>
+          <option value="Secunderabad Jn (SC)">Secunderabad Jn (SC)</option>
+          <option value="Hyderabad Deccan / Nampally (HYB)">Hyderabad Deccan / Nampally (HYB)</option>
+          <option value="Kacheguda (KCG)">Kacheguda (KCG)</option>
+          <option value="Lingampalli (LPI)">Lingampalli (LPI)</option>
+          <option value="Charlapalli (CHZ)">Charlapalli (CHZ)</option>
+          <option value="Begumpet (BMT)">Begumpet (BMT)</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="airportField">
+        <label>Arrival Airport</label>
+        <input type="text" class="fixed-box" value="Rajiv Gandhi International Airport (HYD)" readonly />
+      </div>
+
+      <div class="field hidden" id="vehicleField">
+        <label for="vehicleNumber" id="vehicleLabel">Train / Flight Number (Optional)</label>
+        <input type="text" id="vehicleNumber" name="vehicleNumber" placeholder="Helps us track live delays" />
+      </div>
+
+      <div class="field">
+        <label for="reachDateTime">Reaching Date &amp; Time in Hyderabad *</label>
+        <input type="datetime-local" id="reachDateTime" name="reachDateTime" required />
+      </div>
+
+      <div class="field">
+        <label>Final Destination</label>
+        <input type="text" class="fixed-box" value="Hyderabad" readonly />
+      </div>
+
+      <button type="submit" id="submitBtn">Submit Travel Details</button>
+    </form>
+
+    <div id="thankYou">
+      <h2>Thank You!</h2>
+      <p>Your travel details for Kritin &amp; Nishi's wedding have been recorded. We look forward to welcoming you at AAYANA Resort, Hyderabad!</p>
+      <button type="button" class="reset-btn" id="resetBtn">Submit Another Response</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4PBWTdeuvvT5ku2Qmi_lXIbikqsWChk_cYY8r1U3nIq5GUdsZan2aiQVri9vQFF8xDg/exec";
+
+    const form = document.getElementById("rsvpForm");
+    const modeRadios = document.querySelectorAll('input[name="travelMode"]');
+    const stationField = document.getElementById("stationField");
+    const stationSelect = document.getElementById("stationSelect");
+    const airportField = document.getElementById("airportField");
+    const vehicleField = document.getElementById("vehicleField");
+    const vehicleLabel = document.getElementById("vehicleLabel");
+    const arrivalPoint = document.getElementById("arrivalPoint");
+    const submitBtn = document.getElementById("submitBtn");
+    const thankYou = document.getElementById("thankYou");
+    const resetBtn = document.getElementById("resetBtn");
+
+    modeRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        vehicleField.classList.remove("hidden");
+        if (radio.value === "Train") {
+          stationField.classList.remove("hidden");
+          airportField.classList.add("hidden");
+          stationSelect.required = true;
+          vehicleLabel.textContent = "Train Name / Number (Optional)";
+        } else {
+          stationField.classList.add("hidden");
+          airportField.classList.remove("hidden");
+          stationSelect.required = false;
+          stationSelect.value = "";
+          vehicleLabel.textContent = "Flight Number (Optional)";
+        }
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const selectedMode = document.querySelector('input[name="travelMode"]:checked').value;
+      arrivalPoint.value = selectedMode === "Train"
+        ? stationSelect.value
+        : "Rajiv Gandhi International Airport (HYD)";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const params = new URLSearchParams(new FormData(form));
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: params
+        });
+        form.style.display = "none";
+        thankYou.style.display = "block";
+      } catch (err) {
+        alert("Could not submit right now. Please check your internet and try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Travel Details";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      stationField.classList.add("hidden");
+      airportField.classList.add("hidden");
+      vehicleField.classList.add("hidden");
+      stationSelect.required = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Travel Details";
+      thankYou.style.display = "none";
+      form.style.display = "block";
+    });
+  </script>
+</body>
+</html>
