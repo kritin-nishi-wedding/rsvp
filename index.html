@@ -41,37 +41,52 @@
       overflow-x: hidden;
     }
 
-    /* Subtle decorative corner mandalas */
-    body::before,
-    body::after {
-      content: "";
+    /* Ambient Rose Petals, Gold Sparkles & Celebration Confetti Canvas */
+    #festiveCanvas {
       position: fixed;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      border: 1px dashed rgba(198, 151, 44, 0.25);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Rotating Gold Corner Mandalas */
+    .corner-mandala {
+      position: fixed;
+      width: 270px;
+      height: 270px;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.24;
+      color: var(--gold);
+      animation: slowSpin 75s linear infinite;
     }
-    body::before {
-      top: -110px;
-      left: -110px;
+    .corner-mandala.top-left {
+      top: -115px;
+      left: -115px;
     }
-    body::after {
-      bottom: -110px;
-      right: -110px;
+    .corner-mandala.bottom-right {
+      bottom: -115px;
+      right: -115px;
+      animation-direction: reverse;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .screen {
       display: none;
-      animation: fadeSlide 0.38s ease forwards;
+      animation: fadeSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .screen.active {
       display: block;
@@ -80,12 +95,47 @@
     @keyframes fadeSlide {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes goldAura {
+      0%, 100% {
+        box-shadow: 0 10px 26px rgba(107, 29, 47, 0.14), 0 0 0 0 rgba(198, 151, 44, 0.28);
+      }
+      50% {
+        box-shadow: 0 14px 32px rgba(107, 29, 47, 0.2), 0 0 0 7px rgba(198, 151, 44, 0);
+      }
+    }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      38%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
 
     /* ================= SCREEN 1: WELCOME SPLASH ================= */
@@ -108,6 +158,13 @@
       border-radius: 20px;
       pointer-events: none;
     }
+
+    .stagger-1 { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .stagger-3 { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .stagger-4 { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+    .stagger-5 { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+    .stagger-6 { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both; }
 
     .splash-eyebrow {
       font-size: 0.85rem;
@@ -134,7 +191,26 @@
       border-radius: 115px 115px 18px 18px;
       padding: 6px;
       background: linear-gradient(145deg, var(--gold), #f3dfa6, var(--gold));
-      box-shadow: 0 10px 26px rgba(107, 29, 47, 0.14);
+      position: relative;
+      overflow: hidden;
+      animation: goldAura 3.4s ease-in-out infinite;
+    }
+
+    .couple-arch::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 250, 232, 0.48) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: sheenSweep 4.8s ease-in-out infinite;
     }
 
     .couple-arch img {
@@ -148,7 +224,7 @@
 
     .couple-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: var(--maroon);
       line-height: 1.15;
@@ -171,6 +247,7 @@
       color: var(--maroon);
       font-weight: 600;
       font-size: 0.9rem;
+      animation: gentleFloat 3.2s ease-in-out infinite;
     }
 
     .splash-copy {
@@ -199,13 +276,36 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
       box-shadow: 0 8px 20px rgba(217, 74, 100, 0.28);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: sheenSweep 3.8s ease-in-out infinite;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
       box-shadow: 0 10px 24px rgba(217, 74, 100, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
     }
 
     .btn-primary:disabled {
@@ -229,10 +329,12 @@
     }
 
     .ornament {
+      display: inline-block;
       color: var(--rose);
       font-size: 0.95rem;
       letter-spacing: 8px;
       margin-bottom: 6px;
+      animation: heartPulse 2.6s ease-in-out infinite;
     }
 
     .header-tagline {
@@ -417,6 +519,7 @@
       border-radius: 15px;
       padding: 16px;
       margin-top: 14px;
+      animation: fadeSlide 0.3s ease forwards;
     }
 
     .guest-badge {
@@ -505,6 +608,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
     .btn-back:hover {
@@ -527,11 +631,22 @@
     /* ================= RESULT / THANK YOU CARDS ================= */
     .result-card {
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold-light);
       border-radius: 24px;
       padding: 40px 24px;
       text-align: center;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(198, 151, 44, 0.25);
+      border-radius: 18px;
+      pointer-events: none;
     }
 
     .result-logo {
@@ -613,6 +728,44 @@
 </head>
 <body>
 
+  <!-- Floating Rose Petals, Gold Sparkles & Celebration Confetti -->
+  <canvas id="festiveCanvas"></canvas>
+
+  <!-- Rotating Gold Corner Mandalas -->
+  <svg class="corner-mandala top-left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+    <circle cx="100" cy="100" r="92" stroke-dasharray="4 4" />
+    <circle cx="100" cy="100" r="76" />
+    <circle cx="100" cy="100" r="56" stroke-dasharray="2 3" />
+    <circle cx="100" cy="100" r="34" />
+    <g opacity="0.85">
+      <ellipse cx="100" cy="24" rx="10" ry="22" />
+      <ellipse cx="100" cy="176" rx="10" ry="22" />
+      <ellipse cx="24" cy="100" rx="22" ry="10" />
+      <ellipse cx="176" cy="100" rx="22" ry="10" />
+      <ellipse cx="46" cy="46" rx="10" ry="22" transform="rotate(-45 46 46)" />
+      <ellipse cx="154" cy="154" rx="10" ry="22" transform="rotate(-45 154 154)" />
+      <ellipse cx="154" cy="46" rx="10" ry="22" transform="rotate(45 154 46)" />
+      <ellipse cx="46" cy="154" rx="10" ry="22" transform="rotate(45 46 154)" />
+    </g>
+  </svg>
+
+  <svg class="corner-mandala bottom-right" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+    <circle cx="100" cy="100" r="92" stroke-dasharray="4 4" />
+    <circle cx="100" cy="100" r="76" />
+    <circle cx="100" cy="100" r="56" stroke-dasharray="2 3" />
+    <circle cx="100" cy="100" r="34" />
+    <g opacity="0.85">
+      <ellipse cx="100" cy="24" rx="10" ry="22" />
+      <ellipse cx="100" cy="176" rx="10" ry="22" />
+      <ellipse cx="24" cy="100" rx="22" ry="10" />
+      <ellipse cx="176" cy="100" rx="22" ry="10" />
+      <ellipse cx="46" cy="46" rx="10" ry="22" transform="rotate(-45 46 46)" />
+      <ellipse cx="154" cy="154" rx="10" ry="22" transform="rotate(-45 154 154)" />
+      <ellipse cx="154" cy="46" rx="10" ry="22" transform="rotate(45 154 46)" />
+      <ellipse cx="46" cy="154" rx="10" ry="22" transform="rotate(45 46 154)" />
+    </g>
+  </svg>
+
   <!-- Loading Overlay -->
   <div id="loadingOverlay" class="loading-overlay">
     <div class="spinner"></div>
@@ -625,27 +778,27 @@
     <!-- ==================== SCREEN 1: WELCOME SPLASH ==================== -->
     <section id="screenSplash" class="screen active">
       <div class="splash-card">
-        <div class="splash-eyebrow">A little something for you ♥</div>
+        <div class="splash-eyebrow stagger-1">A little something for you ♥</div>
 
-        <img src="logo.jpg" alt="Kritin & Nishi Wedding Crest" class="splash-logo" onerror="this.style.display='none'" />
+        <img src="logo.jpg" alt="Kritin & Nishi Wedding Crest" class="splash-logo stagger-2" onerror="this.style.display='none'" />
 
-        <div class="couple-arch">
+        <div class="couple-arch stagger-3">
           <img src="couple.jpg" alt="Kritin & Nishi" onerror="this.parentElement.style.display='none'" />
         </div>
 
-        <h1 class="couple-title">Kritin &amp; Nishi</h1>
-        <div class="event-meta">23 &amp; 24 Feb 2027 • AAYANA Resort, Hyderabad</div>
+        <h1 class="couple-title stagger-4">Kritin &amp; Nishi</h1>
+        <div class="event-meta stagger-4">24 &amp; 25 Feb 2027 • AAYANA Resort, Hyderabad</div>
 
-        <div id="countdownBadge" class="countdown-pill">The countdown to our celebration has begun! ♥</div>
+        <div id="countdownBadge" class="countdown-pill stagger-5">The countdown to our celebration has begun! ♥</div>
 
-        <p class="splash-copy">
+        <p class="splash-copy stagger-5">
           From mehendi evenings to haldi, sangeet, mandap and finally the baraat &amp; wedding — we can't wait to have you with us.
         </p>
-        <p class="splash-copy">
+        <p class="splash-copy stagger-6">
           Now that the big day is getting closer, we'd love to know a few details about your plans so we can take care of you every step of the way.
         </p>
 
-        <button type="button" class="btn-primary" onclick="goToStep1()">
+        <button type="button" class="btn-primary stagger-6" onclick="goToStep1()">
           LET'S CELEBRATE ❤️
         </button>
       </div>
@@ -714,7 +867,7 @@
         <button type="button" id="step1ActionBtn" class="btn-primary" onclick="handleStep1Next()">CONTINUE</button>
       </div>
 
-      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+      <div class="footer-tag">#KritinNishi • 24 &amp; 25 Feb 2027</div>
     </section>
 
     <!-- ==================== SCREEN 3: STEP 2 - GUESTS & TRAVEL ==================== -->
@@ -734,7 +887,7 @@
       <!-- CARD A: GUEST DETAILS -->
       <div class="form-card">
         <h2 class="section-heading">Who's coming? ✨</h2>
-        <p class="card-subtitle" style="margin-bottom: 14px;">ID proof photos are required for Guests 1 &amp; 2 for resort check-in.</p>
+        <p class="card-subtitle" style="margin-bottom: 14px;">ID proof photos for Guests 1 &amp; 2 are optional (helpful for smooth resort check-in).</p>
 
         <div class="field">
           <label for="headCount">Total guests including you <span class="req">*</span></label>
@@ -863,7 +1016,7 @@
         <button type="button" id="submitRsvpBtn" class="btn-primary" onclick="submitFullRsvp()">SEND MY RSVP ❤️</button>
       </div>
 
-      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+      <div class="footer-tag">#KritinNishi • 24 &amp; 25 Feb 2027</div>
     </section>
 
     <!-- ==================== SCREEN 4A: SORRY / NOT ATTENDING ==================== -->
@@ -877,7 +1030,7 @@
         </p>
         <div class="ornament" style="margin-top: 8px;">♥ ✦ ♥</div>
       </div>
-      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+      <div class="footer-tag">#KritinNishi • 24 &amp; 25 Feb 2027</div>
     </section>
 
     <!-- ==================== SCREEN 4B: ATTENDING THANK YOU ==================== -->
@@ -891,7 +1044,7 @@
         </p>
         <div class="ornament" style="margin-top: 8px;">♥ ✦ ♥</div>
       </div>
-      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+      <div class="footer-tag">#KritinNishi • 24 &amp; 25 Feb 2027</div>
     </section>
 
   </div>
@@ -899,9 +1052,155 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4PBWTdeuvvT5ku2Qmi_lXIbikqsWChk_cYY8r1U3nIq5GUdsZan2aiQVri9vQFF8xDg/exec";
 
-    // Dynamic countdown to 23 Feb 2027
+    // ==================== FESTIVE PETALS, SPARKLES & CONFETTI ENGINE ====================
+    const FestiveFX = (function () {
+      const canvas = document.getElementById("festiveCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const petalColors = [
+        "rgba(217, 74, 100, 0.34)",
+        "rgba(232, 134, 152, 0.38)",
+        "rgba(185, 51, 76, 0.28)",
+        "rgba(244, 187, 198, 0.42)"
+      ];
+
+      const petals = [];
+      const sparkles = [];
+      const confetti = [];
+
+      const petalCount = width < 600 ? 14 : 22;
+      const sparkleCount = width < 600 ? 18 : 28;
+
+      function createPetal(randomY) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -20,
+          size: 5 + Math.random() * 6,
+          speedY: 0.45 + Math.random() * 0.75,
+          swayAmp: 0.4 + Math.random() * 0.8,
+          swayFreq: 0.01 + Math.random() * 0.015,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.03,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        };
+      }
+
+      function createSparkle() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.1 + Math.random() * 2.1,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.03
+        };
+      }
+
+      for (let i = 0; i < petalCount; i++) petals.push(createPetal(true));
+      for (let i = 0; i < sparkleCount; i++) sparkles.push(createSparkle());
+
+      function burstConfetti() {
+        const colors = ["#d94a64", "#c6972c", "#145338", "#f3dfa6", "#6b1d2f", "#ff8fa3"];
+        const count = width < 600 ? 85 : 130;
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+          const velocity = 6 + Math.random() * 9;
+          confetti.push({
+            x: width / 2 + (Math.random() - 0.5) * 140,
+            y: height * 0.42,
+            vx: Math.cos(angle) * velocity,
+            vy: Math.sin(angle) * velocity - 2,
+            gravity: 0.18 + Math.random() * 0.08,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.18,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw warm gold sparkles
+        for (let i = 0; i < sparkles.length; i++) {
+          const s = sparkles[i];
+          s.phase += s.speed;
+          const alpha = 0.12 + 0.32 * ((Math.sin(s.phase) + 1) / 2);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(198, 151, 44, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // Draw drifting rose petals
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.y += p.speedY;
+          p.phase += p.swayFreq;
+          p.x += Math.sin(p.phase) * p.swayAmp;
+          p.rot += p.rotSpeed;
+
+          if (p.y > height + 20) {
+            petals[i] = createPetal(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size, -p.size * 0.5, p.size * 0.8, p.size, 0, p.size * 0.75);
+          ctx.bezierCurveTo(-p.size * 0.8, p.size, -p.size, -p.size * 0.5, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw celebration confetti burst (if active)
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += c.gravity;
+          c.vx *= 0.99;
+          c.rot += c.rotSpeed;
+          c.alpha -= 0.0065;
+
+          if (c.alpha <= 0 || c.y > height + 30) {
+            confetti.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, c.alpha);
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+      return { burstConfetti };
+    })();
+
+    // Dynamic countdown to 24 Feb 2027
     (function initCountdown() {
-      const weddingDate = new Date("2027-02-23T00:00:00+05:30");
+      const weddingDate = new Date("2027-02-24T00:00:00+05:30");
       const today = new Date();
       const diffDays = Math.ceil((weddingDate - today) / (1000 * 60 * 60 * 24));
       const badge = document.getElementById("countdownBadge");
@@ -918,6 +1217,9 @@
       document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id === "screenThanks") {
+        FestiveFX.burstConfetti();
+      }
     }
 
     function goToStep1() {
@@ -1021,7 +1323,7 @@
 
       let html = "";
       for (let i = 1; i <= count; i++) {
-        const isPhotoRequired = i <= 2;
+        const isPhotoSlot = i <= 2;
         html += `
           <div class="guest-box">
             <span class="guest-badge">Guest ${i}${i === 1 ? " (Primary)" : ""}</span>
@@ -1045,17 +1347,17 @@
               </div>
             </div>
             ${
-              isPhotoRequired
+              isPhotoSlot
                 ? `<div class="field" style="margin-bottom: 0;">
-                    <label for="g${i}IdFile">Upload ID Proof Photo (Aadhaar / DL / Passport) <span class="req">*</span></label>
+                    <label for="g${i}IdFile">Upload ID Proof Photo (Aadhaar / DL / Passport) — Optional</label>
                     <div class="file-input-wrap">
                       <input type="file" id="g${i}IdFile" accept="image/*" />
                     </div>
-                    <div class="hint-text">Clear photo or screenshot of Government ID for resort check-in.</div>
+                    <div class="hint-text">Optional — upload a clear photo of Government ID for faster resort check-in.</div>
                   </div>`
                 : `<div class="field" style="margin-bottom: 0;">
                     <label for="g${i}Id">ID Proof Number (Optional)</label>
-                    <input type="text" id="g${i}Id" value="${escapeHtml(saved[i].idNo)}" placeholder="Optional Aadhaar / ID number" />
+                    <input type="text" id="g${i}Id" value="${escapeHtml(saved[i].idNo)}" placeholder="Optional Government ID number" />
                   </div>`
             }
           </div>
@@ -1198,11 +1500,9 @@
 
         if (i <= 2) {
           const fileInput = document.getElementById(`g${i}IdFile`);
-          if (!fileInput || !fileInput.files || !fileInput.files[0]) {
-            showStep2Error(`Please upload the ID Proof photo for Guest ${i}.`);
-            return;
+          if (fileInput && fileInput.files && fileInput.files[0]) {
+            guests[i].file = fileInput.files[0];
           }
-          guests[i].file = fileInput.files[0];
         } else {
           guests[i].idNo = document.getElementById(`g${i}Id`)?.value.trim() || "";
         }
