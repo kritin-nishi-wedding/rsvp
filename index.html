@@ -237,4 +237,1142 @@
 
     .header-tagline {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1
+      font-size: 1.12rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px auto 18px;
+      max-width: 580px;
+    }
+
+    .progress-seg {
+      height: 4px;
+      border-radius: 99px;
+      background: #e7d7d3;
+      transition: background 0.3s ease;
+    }
+
+    .progress-seg.active {
+      background: var(--rose);
+    }
+
+    /* ================= FORM CARDS ================= */
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .splash-card {
+        padding: 24px 16px 28px;
+      }
+      .form-card {
+        padding: 22px 16px;
+      }
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    label .req {
+      color: var(--rose);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      background: #fffdfb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(217, 74, 100, 0.12);
+      background: #ffffff;
+    }
+
+    input[readonly] {
+      background: #f5f0ec;
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    /* Radio option cards (Attending / Not Attending & Plan Type) */
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .radio-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      background: #fffdfb;
+      transition: all 0.2s ease;
+      margin-bottom: 0;
+    }
+
+    .radio-card input[type="radio"] {
+      accent-color: var(--rose);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .radio-card.selected {
+      border-color: var(--rose);
+      background: #fff4f6;
+      color: var(--maroon);
+      font-weight: 600;
+    }
+
+    /* Guest blocks */
+    .guest-box {
+      background: #fdf9f6;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .guest-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      background: #e6f2ec;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .file-input-wrap {
+      border: 1.5px dashed #d7c3bd;
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: #ffffff;
+    }
+
+    .file-input-wrap input[type="file"] {
+      width: 100%;
+      font-size: 0.86rem;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .venue-banner {
+      background: #eef7f2;
+      border: 1px solid #bfe0ce;
+      color: var(--emerald);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .whatsapp-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #fff8ee;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .whatsapp-box input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .whatsapp-box span {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn-back {
+      flex: 0 0 120px;
+      padding: 15px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      background: #f9f2ef;
+    }
+
+    .nav-row .btn-primary {
+      flex: 1;
+      max-width: none;
+      margin-top: 0;
+    }
+
+    .footer-tag {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 18px;
+    }
+
+    /* ================= RESULT / THANK YOU CARDS ================= */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .result-logo {
+      width: 135px;
+      height: auto;
+      margin: 0 auto 18px;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .result-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    .result-lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .result-body {
+      max-width: 490px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-banner {
+      background: #fdecea;
+      border: 1px solid #f5c2c0;
+      color: #a1232b;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(252, 247, 242, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 999;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #f0d7dc;
+      border-top-color: var(--rose);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <div style="font-weight: 700; color: var(--maroon); font-size: 1.05rem;">Saving your RSVP &amp; details...</div>
+    <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">Please keep this page open for a few seconds</div>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== SCREEN 1: WELCOME SPLASH ==================== -->
+    <section id="screenSplash" class="screen active">
+      <div class="splash-card">
+        <div class="splash-eyebrow">A little something for you ♥</div>
+
+        <img src="logo.jpg" alt="Kritin & Nishi Wedding Crest" class="splash-logo" onerror="this.style.display='none'" />
+
+        <div class="couple-arch">
+          <img src="couple.jpg" alt="Kritin & Nishi" onerror="this.parentElement.style.display='none'" />
+        </div>
+
+        <h1 class="couple-title">Kritin &amp; Nishi</h1>
+        <div class="event-meta">23 &amp; 24 Feb 2027 • AAYANA Resort, Hyderabad</div>
+
+        <div id="countdownBadge" class="countdown-pill">The countdown to our celebration has begun! ♥</div>
+
+        <p class="splash-copy">
+          From mehendi evenings to haldi, sangeet, mandap and finally the baraat &amp; wedding — we can't wait to have you with us.
+        </p>
+        <p class="splash-copy">
+          Now that the big day is getting closer, we'd love to know a few details about your plans so we can take care of you every step of the way.
+        </p>
+
+        <button type="button" class="btn-primary" onclick="goToStep1()">
+          LET'S CELEBRATE ❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: STEP 1 - ABOUT YOU ==================== -->
+    <section id="screenStep1" class="screen">
+      <div class="step-header">
+        <img src="logo.jpg" alt="Kritin & Nishi Logo" class="header-logo" onerror="this.style.display='none'" />
+        <div class="ornament">♥ ✦ ♥</div>
+        <div class="header-tagline">A little information from you helps us make our celebration even more special.</div>
+        <div class="progress-bar">
+          <div class="progress-seg active"></div>
+          <div class="progress-seg"></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 class="card-title">Tell us about you 💌</h2>
+        <p class="card-subtitle">We'd love to know who's joining us for the celebrations.</p>
+
+        <div id="step1Error" class="error-banner"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required />
+          </div>
+          <div class="field">
+            <label for="phone">Mobile / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Will you be joining us for Kritin &amp; Nishi's wedding celebrations? <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card selected" id="cardAttendYes">
+              <input type="radio" name="attending" value="yes" checked onchange="handleAttendingChange()" />
+              <span>Yes, wouldn't miss it! ❤️</span>
+            </label>
+            <label class="radio-card" id="cardAttendNo">
+              <input type="radio" name="attending" value="no" onchange="handleAttendingChange()" />
+              <span>Sadly, I won't be able to make it</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="planTypeWrap" class="field" style="margin-top: 16px; margin-bottom: 0;">
+          <label>RSVP Submission Type</label>
+          <div class="radio-cards">
+            <label class="radio-card selected" id="cardPlanNew">
+              <input type="radio" name="planType" value="New RSVP" checked onchange="handlePlanTypeChange()" />
+              <span>New RSVP</span>
+            </label>
+            <label class="radio-card" id="cardPlanChange">
+              <input type="radio" name="planType" value="Plan Change" onchange="handlePlanTypeChange()" />
+              <span>Plan Change (Update earlier RSVP)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-back" onclick="showScreen('screenSplash')">← BACK</button>
+        <button type="button" id="step1ActionBtn" class="btn-primary" onclick="handleStep1Next()">CONTINUE</button>
+      </div>
+
+      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+    </section>
+
+    <!-- ==================== SCREEN 3: STEP 2 - GUESTS & TRAVEL ==================== -->
+    <section id="screenStep2" class="screen">
+      <div class="step-header">
+        <img src="logo.jpg" alt="Kritin & Nishi Logo" class="header-logo" onerror="this.style.display='none'" />
+        <div class="ornament">♥ ✦ ♥</div>
+        <div class="header-tagline">Share your guest &amp; travel details so we can arrange your stay and transfers.</div>
+        <div class="progress-bar">
+          <div class="progress-seg active"></div>
+          <div class="progress-seg active"></div>
+        </div>
+      </div>
+
+      <div id="step2Error" class="error-banner"></div>
+
+      <!-- CARD A: GUEST DETAILS -->
+      <div class="form-card">
+        <h2 class="section-heading">Who's coming? ✨</h2>
+        <p class="card-subtitle" style="margin-bottom: 14px;">ID proof photos are required for Guests 1 &amp; 2 for resort check-in.</p>
+
+        <div class="field">
+          <label for="headCount">Total guests including you <span class="req">*</span></label>
+          <select id="headCount" onchange="renderGuestBlocks()">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+
+        <div id="guestsContainer"></div>
+      </div>
+
+      <!-- CARD B: ARRIVAL DETAILS -->
+      <div class="form-card">
+        <h2 class="section-heading">How will you arrive? ✈️🚆</h2>
+        <p class="card-subtitle" style="margin-bottom: 14px;">Share your arrival plans so we can coordinate your welcome.</p>
+
+        <div class="field">
+          <label for="arrivalPlan">Arrival plan <span class="req">*</span></label>
+          <select id="arrivalPlan" onchange="handleArrivalPlanChange()">
+            <option value="">Please select</option>
+            <option value="Train">I'll arrive by train</option>
+            <option value="Flight">I'll arrive by flight</option>
+            <option value="By Road">I'll reach Hyderabad by another mode</option>
+            <option value="Direct to Venue">I'll directly reach the venue</option>
+          </select>
+        </div>
+
+        <!-- Travel details for Train / Flight / Other Mode -->
+        <div id="standardTravelFields" class="hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="startLocation">Travelling from (City) <span class="req">*</span></label>
+              <input type="text" id="startLocation" placeholder="e.g. Mumbai, Delhi, Bengaluru" />
+            </div>
+            <div class="field">
+              <label for="startDateTime">Starting Date &amp; Time <span class="req">*</span></label>
+              <input type="datetime-local" id="startDateTime" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label id="arrivalPointLabel" for="arrivalPoint">Arrival point <span class="req">*</span></label>
+              <input type="text" id="arrivalPoint" list="hyderabadPoints" placeholder="Station / Airport / Point" />
+              <datalist id="hyderabadPoints">
+                <option value="Secunderabad Jn (SC)"></option>
+                <option value="Rajiv Gandhi International Airport (HYD)"></option>
+                <option value="Hyderabad Deccan / Nampally (HYB)"></option>
+                <option value="Kacheguda (KCG)"></option>
+                <option value="Lingampally (LPI)"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label id="vehicleLabel" for="vehicleNumber">Train / Flight Number &amp; PNR (Optional)</label>
+              <input type="text" id="vehicleNumber" placeholder="e.g. 12723 / PNR 4521890123" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <label for="reachDateTime">Reaching Hyderabad Date &amp; Time <span class="req">*</span></label>
+            <input type="datetime-local" id="reachDateTime" />
+          </div>
+        </div>
+
+        <!-- Direct to Venue Fields -->
+        <div id="directVenueFields" class="hidden">
+          <div class="venue-banner">
+            No station or airport pickup needed — we look forward to welcoming you directly at <strong>AAYANA Resort</strong>!
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="venueReachDateTime">Expected Arrival Date &amp; Time at AAYANA Resort <span class="req">*</span></label>
+            <input type="datetime-local" id="venueReachDateTime" />
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD C: RETURN DROP & WHATSAPP CONFIRMATION -->
+      <div class="form-card">
+        <h2 class="section-heading">Return Journey Drop 🥂</h2>
+        <p class="card-subtitle" style="margin-bottom: 14px;">Let us know if you need a drop from AAYANA Resort after the celebrations.</p>
+
+        <div class="field">
+          <label>Return Journey Drop Required? <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card selected" id="cardDropNo">
+              <input type="radio" name="dropRequired" value="No" checked onchange="handleDropChange()" />
+              <span>No, not required</span>
+            </label>
+            <label class="radio-card" id="cardDropYes">
+              <input type="radio" name="dropRequired" value="Yes" onchange="handleDropChange()" />
+              <span>Yes, arrange return drop</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="returnDropFields" class="hidden" style="margin-top: 14px;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="returnPickup">Return Pickup Location</label>
+              <input type="text" id="returnPickup" value="AAYANA Resort" readonly />
+            </div>
+            <div class="field">
+              <label for="returnDateTime">Return Date &amp; Pickup Time <span class="req">*</span></label>
+              <input type="datetime-local" id="returnDateTime" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="dropLocation">Return Drop Location <span class="req">*</span></label>
+            <input type="text" id="dropLocation" list="hyderabadPoints" placeholder="e.g. RGIA Airport, Secunderabad Station" />
+          </div>
+        </div>
+
+        <label class="whatsapp-box" style="margin-top: 14px;">
+          <input type="checkbox" id="whatsappConfirm" />
+          <span>
+            Kindly share a copy of your up and down travel tickets on WhatsApp at <strong>7799556201</strong> to help us coordinate smoothly. <strong style="color: var(--rose);">*</strong>
+          </span>
+        </label>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-back" onclick="showScreen('screenStep1')">← BACK</button>
+        <button type="button" id="submitRsvpBtn" class="btn-primary" onclick="submitFullRsvp()">SEND MY RSVP ❤️</button>
+      </div>
+
+      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+    </section>
+
+    <!-- ==================== SCREEN 4A: SORRY / NOT ATTENDING ==================== -->
+    <section id="screenSorry" class="screen">
+      <div class="result-card">
+        <img src="logo.jpg" alt="Kritin & Nishi Logo" class="result-logo" onerror="this.style.display='none'" />
+        <h2 class="result-title">We'll miss you! 💔</h2>
+        <p class="result-lead">Thank you for letting us know.</p>
+        <p class="result-body">
+          We're sorry you can't be there, but you'll be with us in spirit. We'll be sure to share photos and memories from the celebrations!
+        </p>
+        <div class="ornament" style="margin-top: 8px;">♥ ✦ ♥</div>
+      </div>
+      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+    </section>
+
+    <!-- ==================== SCREEN 4B: ATTENDING THANK YOU ==================== -->
+    <section id="screenThanks" class="screen">
+      <div class="result-card">
+        <img src="logo.jpg" alt="Kritin & Nishi Logo" class="result-logo" onerror="this.style.display='none'" />
+        <h2 class="result-title">We can't wait to see you! ❤️</h2>
+        <p class="result-lead">Thank you for sharing your plans with us.</p>
+        <p class="result-body">
+          Your RSVP and travel details have been received. Please remember to share a copy of your up &amp; down travel tickets on WhatsApp at <strong>7799556201</strong>. Now all that's left is to count the days until we celebrate together at <strong>AAYANA Resort</strong>!
+        </p>
+        <div class="ornament" style="margin-top: 8px;">♥ ✦ ♥</div>
+      </div>
+      <div class="footer-tag">#KritinNishi • 23 &amp; 24 Feb 2027</div>
+    </section>
+
+  </div>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    // Dynamic countdown to 23 Feb 2027
+    (function initCountdown() {
+      const weddingDate = new Date("2027-02-23T00:00:00+05:30");
+      const today = new Date();
+      const diffDays = Math.ceil((weddingDate - today) / (1000 * 60 * 60 * 24));
+      const badge = document.getElementById("countdownBadge");
+      if (diffDays > 1) {
+        badge.textContent = `${diffDays} days until we celebrate together! ♥`;
+      } else if (diffDays === 1) {
+        badge.textContent = "Just 1 day until we meet! ♥";
+      } else {
+        badge.textContent = "The celebrations are here! ♥";
+      }
+    })();
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToStep1() {
+      showScreen("screenStep1");
+    }
+
+    function handleAttendingChange() {
+      const val = document.querySelector('input[name="attending"]:checked').value;
+      document.getElementById("cardAttendYes").classList.toggle("selected", val === "yes");
+      document.getElementById("cardAttendNo").classList.toggle("selected", val === "no");
+
+      const planWrap = document.getElementById("planTypeWrap");
+      const actionBtn = document.getElementById("step1ActionBtn");
+
+      if (val === "no") {
+        planWrap.classList.add("hidden");
+        actionBtn.textContent = "SEND RESPONSE ❤️";
+      } else {
+        planWrap.classList.remove("hidden");
+        actionBtn.textContent = "CONTINUE";
+      }
+    }
+
+    function handlePlanTypeChange() {
+      const val = document.querySelector('input[name="planType"]:checked').value;
+      document.getElementById("cardPlanNew").classList.toggle("selected", val === "New RSVP");
+      document.getElementById("cardPlanChange").classList.toggle("selected", val === "Plan Change");
+    }
+
+    async function handleStep1Next() {
+      const errBox = document.getElementById("step1Error");
+      errBox.style.display = "none";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+
+      if (!fullName) {
+        errBox.textContent = "Please enter your full name.";
+        errBox.style.display = "block";
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        errBox.textContent = "Please enter a valid 10-digit Mobile / WhatsApp number.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      if (attending === "no") {
+        // Log "Not Attending" directly and show "We'll miss you! 💔"
+        const payload = {
+          status: "Not Attending",
+          phone: phone,
+          headCount: "0",
+          g1Name: fullName,
+          g1Age: "", g1Gender: "",
+          g2Name: "", g2Age: "", g2Gender: "",
+          g3Name: "", g3Age: "", g3Gender: "", g3Id: "",
+          g4Name: "", g4Age: "", g4Gender: "", g4Id: "",
+          startLocation: "",
+          startDateTime: "",
+          travelMode: "Not Attending",
+          arrivalPoint: "",
+          vehicleNumber: "",
+          reachDateTime: "",
+          dropRequired: "No",
+          returnPickup: "",
+          returnDateTime: "",
+          dropLocation: "",
+          ticketConfirmed: "N/A"
+        };
+
+        await sendToSheet(payload, "screenSorry");
+      } else {
+        // Proceed to Step 2 and auto-fill Guest 1 name
+        renderGuestBlocks();
+        const g1Input = document.getElementById("g1Name");
+        if (g1Input && !g1Input.value.trim()) {
+          g1Input.value = fullName;
+        }
+        showScreen("screenStep2");
+      }
+    }
+
+    function renderGuestBlocks() {
+      const count = parseInt(document.getElementById("headCount").value, 10) || 1;
+      const container = document.getElementById("guestsContainer");
+
+      // Preserve existing entered values before re-rendering
+      const saved = {};
+      for (let i = 1; i <= 4; i++) {
+        saved[i] = {
+          name: document.getElementById(`g${i}Name`)?.value || "",
+          age: document.getElementById(`g${i}Age`)?.value || "",
+          gender: document.getElementById(`g${i}Gender`)?.value || "",
+          idNo: document.getElementById(`g${i}Id`)?.value || ""
+        };
+      }
+
+      const primaryName = document.getElementById("fullName").value.trim();
+      if (!saved[1].name && primaryName) {
+        saved[1].name = primaryName;
+      }
+
+      let html = "";
+      for (let i = 1; i <= count; i++) {
+        const isPhotoRequired = i <= 2;
+        html += `
+          <div class="guest-box">
+            <span class="guest-badge">Guest ${i}${i === 1 ? " (Primary)" : ""}</span>
+            <div class="grid-3">
+              <div class="field">
+                <label for="g${i}Name">Full Name <span class="req">*</span></label>
+                <input type="text" id="g${i}Name" value="${escapeHtml(saved[i].name)}" placeholder="Full name as on ID" />
+              </div>
+              <div class="field">
+                <label for="g${i}Age">Age <span class="req">*</span></label>
+                <input type="number" id="g${i}Age" min="1" max="115" value="${escapeHtml(saved[i].age)}" placeholder="Age" />
+              </div>
+              <div class="field">
+                <label for="g${i}Gender">Gender <span class="req">*</span></label>
+                <select id="g${i}Gender">
+                  <option value="">Select</option>
+                  <option value="Male" ${saved[i].gender === "Male" ? "selected" : ""}>Male</option>
+                  <option value="Female" ${saved[i].gender === "Female" ? "selected" : ""}>Female</option>
+                  <option value="Other" ${saved[i].gender === "Other" ? "selected" : ""}>Other</option>
+                </select>
+              </div>
+            </div>
+            ${
+              isPhotoRequired
+                ? `<div class="field" style="margin-bottom: 0;">
+                    <label for="g${i}IdFile">Upload ID Proof Photo (Aadhaar / DL / Passport) <span class="req">*</span></label>
+                    <div class="file-input-wrap">
+                      <input type="file" id="g${i}IdFile" accept="image/*" />
+                    </div>
+                    <div class="hint-text">Clear photo or screenshot of Government ID for resort check-in.</div>
+                  </div>`
+                : `<div class="field" style="margin-bottom: 0;">
+                    <label for="g${i}Id">ID Proof Number (Optional)</label>
+                    <input type="text" id="g${i}Id" value="${escapeHtml(saved[i].idNo)}" placeholder="Optional Aadhaar / ID number" />
+                  </div>`
+            }
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function handleArrivalPlanChange() {
+      const plan = document.getElementById("arrivalPlan").value;
+      const standardWrap = document.getElementById("standardTravelFields");
+      const directWrap = document.getElementById("directVenueFields");
+
+      if (!plan) {
+        standardWrap.classList.add("hidden");
+        directWrap.classList.add("hidden");
+        return;
+      }
+
+      if (plan === "Direct to Venue") {
+        standardWrap.classList.add("hidden");
+        directWrap.classList.remove("hidden");
+      } else {
+        directWrap.classList.add("hidden");
+        standardWrap.classList.remove("hidden");
+
+        const pointLabel = document.getElementById("arrivalPointLabel");
+        const pointInput = document.getElementById("arrivalPoint");
+        const vehicleLabel = document.getElementById("vehicleLabel");
+        const vehicleInput = document.getElementById("vehicleNumber");
+
+        if (plan === "Train") {
+          pointLabel.innerHTML = 'Arrival Railway Station <span class="req">*</span>';
+          pointInput.placeholder = "e.g. Secunderabad Jn, Nampally, Kacheguda";
+          vehicleLabel.textContent = "Train Number & PNR (Optional)";
+          vehicleInput.placeholder = "e.g. 12723 / PNR 4521890123";
+        } else if (plan === "Flight") {
+          pointLabel.innerHTML = 'Arrival Airport <span class="req">*</span>';
+          if (!pointInput.value) pointInput.value = "Rajiv Gandhi International Airport (HYD)";
+          pointInput.placeholder = "Rajiv Gandhi International Airport (HYD)";
+          vehicleLabel.textContent = "Flight Number & PNR (Optional)";
+          vehicleInput.placeholder = "e.g. 6E-512 / PNR ABC123";
+        } else {
+          pointLabel.innerHTML = 'Arrival Point / Mode (Bus / Car) <span class="req">*</span>';
+          if (pointInput.value === "Rajiv Gandhi International Airport (HYD)") pointInput.value = "";
+          pointInput.placeholder = "e.g. Own Car, Gachibowli Bus Point, Miyapur";
+          vehicleLabel.textContent = "Vehicle / Bus Number (Optional)";
+          vehicleInput.placeholder = "e.g. TS09AB1234";
+        }
+      }
+    }
+
+    function handleDropChange() {
+      const val = document.querySelector('input[name="dropRequired"]:checked').value;
+      document.getElementById("cardDropNo").classList.toggle("selected", val === "No");
+      document.getElementById("cardDropYes").classList.toggle("selected", val === "Yes");
+
+      const dropFields = document.getElementById("returnDropFields");
+      if (val === "Yes") {
+        dropFields.classList.remove("hidden");
+      } else {
+        dropFields.classList.add("hidden");
+      }
+    }
+
+    // Compress image before converting to Base64 so mobile photos upload reliably
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const maxDim = 1100;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            const base64Data = dataUrl.split(",")[1];
+            resolve({
+              base64: base64Data,
+              mime: "image/jpeg",
+              fileName: file.name.replace(/\.[^.]+$/, "") + ".jpg"
+            });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatDisplayDT(val) {
+      if (!val) return "";
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return val;
+      return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
+
+    async function submitFullRsvp() {
+      const errBox = document.getElementById("step2Error");
+      errBox.style.display = "none";
+
+      const count = parseInt(document.getElementById("headCount").value, 10) || 1;
+      const guests = {};
+
+      for (let i = 1; i <= count; i++) {
+        const name = document.getElementById(`g${i}Name`).value.trim();
+        const age = document.getElementById(`g${i}Age`).value.trim();
+        const gender = document.getElementById(`g${i}Gender`).value;
+
+        if (!name || !age || !gender) {
+          showStep2Error(`Please fill Name, Age, and Gender for Guest ${i}.`);
+          return;
+        }
+
+        guests[i] = { name, age, gender };
+
+        if (i <= 2) {
+          const fileInput = document.getElementById(`g${i}IdFile`);
+          if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+            showStep2Error(`Please upload the ID Proof photo for Guest ${i}.`);
+            return;
+          }
+          guests[i].file = fileInput.files[0];
+        } else {
+          guests[i].idNo = document.getElementById(`g${i}Id`)?.value.trim() || "";
+        }
+      }
+
+      const arrivalPlan = document.getElementById("arrivalPlan").value;
+      if (!arrivalPlan) {
+        showStep2Error("Please select your Arrival plan from the dropdown.");
+        return;
+      }
+
+      let startLocation = "";
+      let startDateTime = "";
+      let arrivalPoint = "";
+      let vehicleNumber = "";
+      let reachDateTime = "";
+
+      if (arrivalPlan === "Direct to Venue") {
+        const venueDT = document.getElementById("venueReachDateTime").value;
+        if (!venueDT) {
+          showStep2Error("Please select your expected arrival date & time at AAYANA Resort.");
+          return;
+        }
+        startLocation = "Direct to Venue";
+        arrivalPoint = "AAYANA Resort (Direct)";
+        reachDateTime = formatDisplayDT(venueDT);
+      } else {
+        startLocation = document.getElementById("startLocation").value.trim();
+        const rawStartDT = document.getElementById("startDateTime").value;
+        arrivalPoint = document.getElementById("arrivalPoint").value.trim();
+        vehicleNumber = document.getElementById("vehicleNumber").value.trim();
+        const rawReachDT = document.getElementById("reachDateTime").value;
+
+        if (!startLocation || !rawStartDT || !arrivalPoint || !rawReachDT) {
+          showStep2Error("Please complete all required arrival details (City, Dates/Times, and Arrival Point).");
+          return;
+        }
+        startDateTime = formatDisplayDT(rawStartDT);
+        reachDateTime = formatDisplayDT(rawReachDT);
+      }
+
+      const dropRequired = document.querySelector('input[name="dropRequired"]:checked').value;
+      let returnPickup = "";
+      let returnDateTime = "";
+      let dropLocation = "";
+
+      if (dropRequired === "Yes") {
+        const rawRetDT = document.getElementById("returnDateTime").value;
+        dropLocation = document.getElementById("dropLocation").value.trim();
+        if (!rawRetDT || !dropLocation) {
+          showStep2Error("Please enter your Return Date/Pickup Time and Return Drop Location.");
+          return;
+        }
+        returnPickup = "AAYANA Resort";
+        returnDateTime = formatDisplayDT(rawRetDT);
+      }
+
+      if (!document.getElementById("whatsappConfirm").checked) {
+        showStep2Error("Please tick the WhatsApp travel ticket confirmation checkbox before submitting.");
+        return;
+      }
+
+      document.getElementById("loadingOverlay").style.display = "flex";
+
+      try {
+        let g1FileObj = { base64: "", mime: "", fileName: "" };
+        let g2FileObj = { base64: "", mime: "", fileName: "" };
+
+        if (guests[1]?.file) {
+          g1FileObj = await compressImageToBase64(guests[1].file);
+        }
+        if (guests[2]?.file) {
+          g2FileObj = await compressImageToBase64(guests[2].file);
+        }
+
+        const planType = document.querySelector('input[name="planType"]:checked').value;
+        const phone = document.getElementById("phone").value.trim();
+
+        const payload = {
+          status: planType,
+          phone: phone,
+          headCount: String(count),
+
+          g1Name: guests[1]?.name || "",
+          g1Age: guests[1]?.age || "",
+          g1Gender: guests[1]?.gender || "",
+          g1IdBase64: g1FileObj.base64,
+          g1IdMime: g1FileObj.mime,
+          g1IdName: g1FileObj.fileName,
+          g1IdFileName: g1FileObj.fileName,
+
+          g2Name: guests[2]?.name || "",
+          g2Age: guests[2]?.age || "",
+          g2Gender: guests[2]?.gender || "",
+          g2IdBase64: g2FileObj.base64,
+          g2IdMime: g2FileObj.mime,
+          g2IdName: g2FileObj.fileName,
+          g2IdFileName: g2FileObj.fileName,
+
+          g3Name: guests[3]?.name || "",
+          g3Age: guests[3]?.age || "",
+          g3Gender: guests[3]?.gender || "",
+          g3Id: guests[3]?.idNo || "",
+
+          g4Name: guests[4]?.name || "",
+          g4Age: guests[4]?.age || "",
+          g4Gender: guests[4]?.gender || "",
+          g4Id: guests[4]?.idNo || "",
+
+          startLocation: startLocation,
+          startDateTime: startDateTime,
+          travelMode: arrivalPlan,
+          arrivalPoint: arrivalPoint,
+          vehicleNumber: vehicleNumber,
+          reachDateTime: reachDateTime,
+
+          dropRequired: dropRequired,
+          returnPickup: returnPickup,
+          returnDateTime: returnDateTime,
+          returnDT: returnDateTime,
+          dropLocation: dropLocation,
+          ticketConfirmed: "Yes"
+        };
+
+        await sendToSheet(payload, "screenThanks");
+      } catch (err) {
+        document.getElementById("loadingOverlay").style.display = "none";
+        showStep2Error("Could not process your ID photo or network request. Please try again.");
+      }
+    }
+
+    async function sendToSheet(payload, nextScreenId) {
+      document.getElementById("loadingOverlay").style.display = "flex";
+      try {
+        if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")) {
+          throw new Error("Missing Apps Script Web App URL");
+        }
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("loadingOverlay").style.display = "none";
+        showScreen(nextScreenId);
+      } catch (err) {
+        document.getElementById("loadingOverlay").style.display = "none";
+        alert("Submission failed: Please ensure SCRIPT_URL is set and check your internet connection.");
+      }
+    }
+
+    function showStep2Error(msg) {
+      const errBox = document.getElementById("step2Error");
+      errBox.textContent = msg;
+      errBox.style.display = "block";
+      errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
