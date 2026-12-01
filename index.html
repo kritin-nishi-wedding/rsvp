@@ -135,13 +135,28 @@
       color: var(--text);
     }
 
-    input, select {
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="time"],
+    select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #d5dcd8;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px dashed #b9c8c2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
       background: #fff;
       color: var(--text);
     }
@@ -153,10 +168,23 @@
     }
 
     .fixed-box {
-      background: var(--soft);
-      color: var(--primary);
+      background: var(--soft) !important;
+      color: var(--primary) !important;
       font-weight: 600;
-      border: 1px dashed var(--accent);
+      border: 1px dashed var(--accent) !important;
+    }
+
+    .file-status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .file-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .toggle-group {
@@ -254,6 +282,34 @@
 
     .add-guest-btn:hover { background: #e1efe9; }
 
+    .checkbox-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0 6px;
+      padding: 12px 13px;
+      background: #f4f9f6;
+      border: 1.5px solid #c7ddd4;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-box input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-box span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
     .hidden { display: none; }
 
     button[type="submit"] {
@@ -325,6 +381,7 @@
       <input type="hidden" id="startDateTime" name="startDateTime" value="" />
       <input type="hidden" id="reachDateTime" name="reachDateTime" value="" />
       <input type="hidden" id="returnDateTime" name="returnDateTime" value="" />
+      <input type="hidden" id="ticketConfirmed" name="ticketConfirmed" value="Yes" />
 
       <!-- Submission Type -->
       <div class="field">
@@ -357,7 +414,7 @@
       </div>
 
       <div id="guestsContainer">
-        <!-- Guest 1 (Always visible) -->
+        <!-- Guest 1 (Compulsory ID Photo) -->
         <div class="guest-card" data-guest="1">
           <div class="guest-header"><strong>Guest 1 (Primary)</strong></div>
           <div class="field">
@@ -379,12 +436,14 @@
             </div>
           </div>
           <div class="field">
-            <label for="g1Id">ID Proof (Aadhaar / Driving License No.) *</label>
-            <input type="text" id="g1Id" name="g1Id" placeholder="Enter Aadhaar or DL number" required />
+            <label for="g1IdFile">ID Proof Photo (Aadhaar / Driving License) *</label>
+            <input type="file" id="g1IdFile" accept="image/*" required />
+            <div class="file-hint">Take a photo or choose from your gallery</div>
+            <div class="file-status" id="g1FileStatus"></div>
           </div>
         </div>
 
-        <!-- Guests 2, 3, 4 (Hidden until added) -->
+        <!-- Guest 2 (Compulsory ID Photo when added) -->
         <div class="guest-card hidden" data-guest="2">
           <div class="guest-header">
             <strong>Guest 2</strong>
@@ -409,11 +468,14 @@
             </div>
           </div>
           <div class="field">
-            <label for="g2Id">ID Proof (Aadhaar / Driving License No.) *</label>
-            <input type="text" id="g2Id" name="g2Id" placeholder="Enter Aadhaar or DL number" />
+            <label for="g2IdFile">ID Proof Photo (Aadhaar / Driving License) *</label>
+            <input type="file" id="g2IdFile" accept="image/*" />
+            <div class="file-hint">Take a photo or choose from your gallery</div>
+            <div class="file-status" id="g2FileStatus"></div>
           </div>
         </div>
 
+        <!-- Guest 3 (Optional ID Number) -->
         <div class="guest-card hidden" data-guest="3">
           <div class="guest-header">
             <strong>Guest 3</strong>
@@ -438,11 +500,12 @@
             </div>
           </div>
           <div class="field">
-            <label for="g3Id">ID Proof (Aadhaar / Driving License No.) *</label>
-            <input type="text" id="g3Id" name="g3Id" placeholder="Enter Aadhaar or DL number" />
+            <label for="g3Id">Aadhaar / Driving License No. (Optional)</label>
+            <input type="text" id="g3Id" name="g3Id" class="optional-field" placeholder="Optional" />
           </div>
         </div>
 
+        <!-- Guest 4 (Optional ID Number) -->
         <div class="guest-card hidden" data-guest="4">
           <div class="guest-header">
             <strong>Guest 4</strong>
@@ -467,8 +530,8 @@
             </div>
           </div>
           <div class="field">
-            <label for="g4Id">ID Proof (Aadhaar / Driving License No.) *</label>
-            <input type="text" id="g4Id" name="g4Id" placeholder="Enter Aadhaar or DL number" />
+            <label for="g4Id">Aadhaar / Driving License No. (Optional)</label>
+            <input type="text" id="g4Id" name="g4Id" class="optional-field" placeholder="Optional" />
           </div>
         </div>
       </div>
@@ -545,17 +608,44 @@
       <div class="section-title"><span>Return Journey (Feb 2027)</span></div>
 
       <div class="field">
-        <label>Return Date &amp; Time (Feb 2027) *</label>
-        <div class="row-2">
-          <select id="returnDate" class="feb-date" required></select>
-          <input type="time" id="returnTime" required />
+        <label>Return Journey Drop Required? *</label>
+        <div class="toggle-group">
+          <label class="toggle-option">
+            <input type="radio" name="returnDropRequired" value="Yes" required />
+            <span>Yes</span>
+          </label>
+          <label class="toggle-option">
+            <input type="radio" name="returnDropRequired" value="No" required />
+            <span>No</span>
+          </label>
         </div>
       </div>
 
-      <div class="field">
-        <label for="dropLocation">Drop Location *</label>
-        <input type="text" id="dropLocation" name="dropLocation" placeholder="Airport, Railway Station, or local area" required />
+      <div id="returnDetailsBox" class="hidden">
+        <div class="field">
+          <label>Pickup Location</label>
+          <input type="text" class="fixed-box" value="AAYANA Resort" readonly />
+        </div>
+
+        <div class="field">
+          <label>Return Date &amp; Pickup Time (Feb 2027) *</label>
+          <div class="row-2">
+            <select id="returnDate" class="feb-date"></select>
+            <input type="time" id="returnTime" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dropLocation">Drop Location *</label>
+          <input type="text" id="dropLocation" name="dropLocation" placeholder="Airport, Railway Station, or local area" />
+        </div>
       </div>
+
+      <!-- Mandatory WhatsApp Ticket Checkbox -->
+      <label class="checkbox-box" for="ticketCheckbox">
+        <input type="checkbox" id="ticketCheckbox" />
+        <span>Kindly share a copy of your up and down travel tickets on WhatsApp at <strong>7799556201</strong> to help us coordinate smoothly.</span>
+      </label>
 
       <button type="submit" id="submitBtn">Submit Travel Details</button>
     </form>
@@ -577,10 +667,9 @@
       for (let d = 1; d <= 28; d++) {
         const dt = new Date(2027, 1, d);
         const dd = String(d).padStart(2, "0");
-        const label = `${dd} Feb 2027 (${days[dt.getDay()]})`;
         const opt = document.createElement("option");
         opt.value = `${dd} Feb 2027`;
-        opt.textContent = label;
+        opt.textContent = `${dd} Feb 2027 (${days[dt.getDay()]})`;
         sel.appendChild(opt);
       }
     });
@@ -593,6 +682,68 @@
       h = h % 12 || 12;
       return `${h}:${m} ${ampm}`;
     }
+
+    // Compress uploaded ID photo to lightweight JPEG base64 (~150-200 KB)
+    const photoStore = { g1: "", g2: "" };
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1000;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            resolve(dataUrl.split(",")[1]);
+          };
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindPhotoInput(inputId, statusId, key) {
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      input.addEventListener("change", async () => {
+        const file = input.files[0];
+        if (!file) {
+          photoStore[key] = "";
+          status.textContent = "";
+          return;
+        }
+        status.textContent = "Processing photo...";
+        try {
+          photoStore[key] = await compressImage(file);
+          status.textContent = "Photo ready: " + file.name;
+        } catch (err) {
+          photoStore[key] = "";
+          input.value = "";
+          status.textContent = "";
+          alert("Please upload a valid image photo (JPG or PNG).");
+        }
+      });
+    }
+
+    bindPhotoInput("g1IdFile", "g1FileStatus", "g1");
+    bindPhotoInput("g2IdFile", "g2FileStatus", "g2");
 
     // Plan Change helper note
     const planNote = document.getElementById("planNote");
@@ -619,7 +770,11 @@
       const nextHidden = document.querySelector(".guest-card.hidden");
       if (!nextHidden) return;
       nextHidden.classList.remove("hidden");
-      nextHidden.querySelectorAll("input, select").forEach((el) => (el.required = true));
+      nextHidden.querySelectorAll("input, select").forEach((el) => {
+        if (!el.classList.contains("optional-field")) {
+          el.required = true;
+        }
+      });
       updateGuestUI();
     });
 
@@ -631,6 +786,10 @@
         el.required = false;
         el.value = "";
       });
+      if (num === 2) {
+        photoStore.g2 = "";
+        document.getElementById("g2FileStatus").textContent = "";
+      }
       updateGuestUI();
     };
 
@@ -670,14 +829,54 @@
       });
     });
 
+    // Return Drop toggle (Yes / No)
+    const returnDetailsBox = document.getElementById("returnDetailsBox");
+    const returnDate = document.getElementById("returnDate");
+    const returnTime = document.getElementById("returnTime");
+    const dropLocation = document.getElementById("dropLocation");
+
+    document.querySelectorAll('input[name="returnDropRequired"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const isYes = radio.value === "Yes";
+        returnDetailsBox.classList.toggle("hidden", !isYes);
+        returnDate.required = isYes;
+        returnTime.required = isYes;
+        dropLocation.required = isYes;
+        if (!isYes) {
+          returnDate.value = "";
+          returnTime.value = "";
+          dropLocation.value = "";
+        }
+      });
+    });
+
     // Submit handler
     const form = document.getElementById("rsvpForm");
     const submitBtn = document.getElementById("submitBtn");
     const thankYou = document.getElementById("thankYou");
     const resetBtn = document.getElementById("resetBtn");
+    const ticketCheckbox = document.getElementById("ticketCheckbox");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      // Mandatory WhatsApp checkbox check
+      if (!ticketCheckbox.checked) {
+        alert("Please check the WhatsApp ticket confirmation box before submitting.");
+        ticketCheckbox.focus();
+        return;
+      }
+
+      // Ensure compressed photos are ready
+      if (!photoStore.g1) {
+        alert("Please upload Guest 1's ID proof photo.");
+        return;
+      }
+      const g2Visible = !document.querySelector('.guest-card[data-guest="2"]').classList.contains("hidden");
+      if (g2Visible && !photoStore.g2) {
+        alert("Please upload Guest 2's ID proof photo.");
+        return;
+      }
 
       const selectedMode = document.querySelector('input[name="travelMode"]:checked').value;
       if (selectedMode === "Train") {
@@ -692,14 +891,20 @@
         `${document.getElementById("startDate").value}, ${formatTime12h(document.getElementById("startTime").value)}`;
       document.getElementById("reachDateTime").value =
         `${document.getElementById("reachDate").value}, ${formatTime12h(document.getElementById("reachTime").value)}`;
-      document.getElementById("returnDateTime").value =
-        `${document.getElementById("returnDate").value}, ${formatTime12h(document.getElementById("returnTime").value)}`;
+
+      const dropReq = document.querySelector('input[name="returnDropRequired"]:checked').value;
+      document.getElementById("returnDateTime").value = dropReq === "Yes"
+        ? `${returnDate.value}, ${formatTime12h(returnTime.value)}`
+        : "";
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting...";
+      submitBtn.textContent = "Uploading & Submitting...";
 
       try {
         const params = new URLSearchParams(new FormData(form));
+        params.append("g1IdBase64", photoStore.g1);
+        params.append("g2IdBase64", g2Visible ? photoStore.g2 : "");
+
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
@@ -716,12 +921,20 @@
 
     resetBtn.addEventListener("click", () => {
       form.reset();
+      photoStore.g1 = "";
+      photoStore.g2 = "";
+      document.getElementById("g1FileStatus").textContent = "";
+      document.getElementById("g2FileStatus").textContent = "";
       [2, 3, 4].forEach((n) => removeGuest(n));
       planNote.classList.add("hidden");
       stationField.classList.add("hidden");
       airportField.classList.add("hidden");
       vehicleField.classList.add("hidden");
+      returnDetailsBox.classList.add("hidden");
       stationSelect.required = false;
+      returnDate.required = false;
+      returnTime.required = false;
+      dropLocation.required = false;
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Travel Details";
       thankYou.style.display = "none";
