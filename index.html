@@ -442,7 +442,6 @@
     input[type="number"],
     input[type="date"],
     input[type="time"],
-    input[type="datetime-local"],
     select {
       width: 100%;
       padding: 11px 13px;
@@ -905,7 +904,7 @@
       <!-- CARD B: ARRIVAL DETAILS -->
       <div class="form-card">
         <h2 class="section-heading">How will you arrive? ✈️🚆</h2>
-        <p class="card-subtitle" style="margin-bottom: 14px;">Share your arrival plans so we can coordinate your welcome.</p>
+        <p class="card-subtitle" style="margin-bottom: 14px;">Share your February 2027 arrival plans so we can coordinate your welcome.</p>
 
         <div class="field">
           <label for="arrivalPlan">Arrival plan <span class="req">*</span></label>
@@ -920,14 +919,19 @@
 
         <!-- Travel details for Train / Flight / Other Mode -->
         <div id="standardTravelFields" class="hidden">
+          <div class="field">
+            <label for="startLocation">Travelling from (City) <span class="req">*</span></label>
+            <input type="text" id="startLocation" placeholder="e.g. Mumbai, Delhi, Bengaluru" />
+          </div>
+
           <div class="grid-2">
             <div class="field">
-              <label for="startLocation">Travelling from (City) <span class="req">*</span></label>
-              <input type="text" id="startLocation" placeholder="e.g. Mumbai, Delhi, Bengaluru" />
+              <label for="startDate">Starting Date (Feb 2027) <span class="req">*</span></label>
+              <select id="startDate" class="feb-date"></select>
             </div>
             <div class="field">
-              <label for="startDateTime">Starting Date &amp; Time <span class="req">*</span></label>
-              <input type="datetime-local" id="startDateTime" />
+              <label for="startTime">Starting Time <span class="req">*</span></label>
+              <input type="time" id="startTime" />
             </div>
           </div>
 
@@ -949,9 +953,15 @@
             </div>
           </div>
 
-          <div class="field" style="margin-bottom: 0;">
-            <label for="reachDateTime">Reaching Hyderabad Date &amp; Time <span class="req">*</span></label>
-            <input type="datetime-local" id="reachDateTime" />
+          <div class="grid-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="reachDate">Reaching Hyderabad Date (Feb 2027) <span class="req">*</span></label>
+              <select id="reachDate" class="feb-date"></select>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="reachTime">Reaching Hyderabad Time <span class="req">*</span></label>
+              <input type="time" id="reachTime" />
+            </div>
           </div>
         </div>
 
@@ -960,9 +970,15 @@
           <div class="venue-banner">
             No station or airport pickup needed — we look forward to welcoming you directly at <strong>AAYANA Resort</strong>!
           </div>
-          <div class="field" style="margin-bottom: 0;">
-            <label for="venueReachDateTime">Expected Arrival Date &amp; Time at AAYANA Resort <span class="req">*</span></label>
-            <input type="datetime-local" id="venueReachDateTime" />
+          <div class="grid-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="venueReachDate">Arrival Date at AAYANA Resort (Feb 2027) <span class="req">*</span></label>
+              <select id="venueReachDate" class="feb-date"></select>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="venueReachTime">Expected Arrival Time <span class="req">*</span></label>
+              <input type="time" id="venueReachTime" />
+            </div>
           </div>
         </div>
       </div>
@@ -970,7 +986,7 @@
       <!-- CARD C: RETURN DROP & WHATSAPP CONFIRMATION -->
       <div class="form-card">
         <h2 class="section-heading">Return Journey Drop 🥂</h2>
-        <p class="card-subtitle" style="margin-bottom: 14px;">Let us know if you need a drop from AAYANA Resort after the celebrations.</p>
+        <p class="card-subtitle" style="margin-bottom: 14px;">Let us know if you need a drop from AAYANA Resort on 26 Feb 2027 after the celebrations.</p>
 
         <div class="field">
           <label>Return Journey Drop Required? <span class="req">*</span></label>
@@ -993,13 +1009,19 @@
               <input type="text" id="returnPickup" value="AAYANA Resort" readonly />
             </div>
             <div class="field">
-              <label for="returnDateTime">Return Date &amp; Pickup Time <span class="req">*</span></label>
-              <input type="datetime-local" id="returnDateTime" />
+              <label for="returnDate">Return Pickup Date</label>
+              <input type="text" id="returnDate" value="26 Feb 2027" readonly />
             </div>
           </div>
-          <div class="field">
-            <label for="dropLocation">Return Drop Location <span class="req">*</span></label>
-            <input type="text" id="dropLocation" list="hyderabadPoints" placeholder="e.g. RGIA Airport, Secunderabad Station" />
+          <div class="grid-2">
+            <div class="field">
+              <label for="returnTime">Return Pickup Time <span class="req">*</span></label>
+              <input type="time" id="returnTime" />
+            </div>
+            <div class="field">
+              <label for="dropLocation">Return Drop Location <span class="req">*</span></label>
+              <input type="text" id="dropLocation" list="hyderabadPoints" placeholder="e.g. RGIA Airport, Secunderabad Station" />
+            </div>
           </div>
         </div>
 
@@ -1051,6 +1073,23 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4PBWTdeuvvT5ku2Qmi_lXIbikqsWChk_cYY8r1U3nIq5GUdsZan2aiQVri9vQFF8xDg/exec";
+
+    // ==================== POPULATE FEB 2027 ONLY DATE DROPDOWNS ====================
+    (function populateFeb2027Dates() {
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      document.querySelectorAll(".feb-date").forEach(sel => {
+        sel.innerHTML = '<option value="">Select Feb 2027 Date</option>';
+        for (let d = 1; d <= 28; d++) {
+          const dt = new Date(2027, 1, d);
+          const dd = String(d).padStart(2, "0");
+          const dateVal = `${dd} Feb 2027`;
+          const opt = document.createElement("option");
+          opt.value = dateVal;
+          opt.textContent = `${dateVal} (${days[dt.getDay()]})`;
+          sel.appendChild(opt);
+        }
+      });
+    })();
 
     // ==================== FESTIVE PETALS, SPARKLES & CONFETTI ENGINE ====================
     const FestiveFX = (function () {
@@ -1131,7 +1170,6 @@
       function draw() {
         ctx.clearRect(0, 0, width, height);
 
-        // Draw warm gold sparkles
         for (let i = 0; i < sparkles.length; i++) {
           const s = sparkles[i];
           s.phase += s.speed;
@@ -1142,7 +1180,6 @@
           ctx.fill();
         }
 
-        // Draw drifting rose petals
         for (let i = 0; i < petals.length; i++) {
           const p = petals[i];
           p.y += p.speedY;
@@ -1167,7 +1204,6 @@
           ctx.restore();
         }
 
-        // Draw celebration confetti burst (if active)
         for (let i = confetti.length - 1; i >= 0; i--) {
           const c = confetti[i];
           c.x += c.vx;
@@ -1465,18 +1501,19 @@
       });
     }
 
-    function formatDisplayDT(val) {
-      if (!val) return "";
-      const d = new Date(val);
-      if (isNaN(d.getTime())) return val;
-      return d.toLocaleString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      });
+    function formatTime12h(timeStr) {
+      if (!timeStr) return "";
+      const [hStr, mStr] = timeStr.split(":");
+      let h = parseInt(hStr, 10);
+      if (isNaN(h)) return timeStr;
+      const ampm = h >= 12 ? "pm" : "am";
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, "0")}:${mStr} ${ampm}`;
+    }
+
+    function combineDateAndTime(dateVal, timeVal) {
+      if (!dateVal) return "";
+      return timeVal ? `${dateVal}, ${formatTime12h(timeVal)}` : dateVal;
     }
 
     async function submitFullRsvp() {
@@ -1521,27 +1558,30 @@
       let reachDateTime = "";
 
       if (arrivalPlan === "Direct to Venue") {
-        const venueDT = document.getElementById("venueReachDateTime").value;
-        if (!venueDT) {
-          showStep2Error("Please select your expected arrival date & time at AAYANA Resort.");
+        const venueDate = document.getElementById("venueReachDate").value;
+        const venueTime = document.getElementById("venueReachTime").value;
+        if (!venueDate || !venueTime) {
+          showStep2Error("Please select your February 2027 arrival date and expected time at AAYANA Resort.");
           return;
         }
         startLocation = "Direct to Venue";
         arrivalPoint = "AAYANA Resort (Direct)";
-        reachDateTime = formatDisplayDT(venueDT);
+        reachDateTime = combineDateAndTime(venueDate, venueTime);
       } else {
         startLocation = document.getElementById("startLocation").value.trim();
-        const rawStartDT = document.getElementById("startDateTime").value;
+        const rawStartDate = document.getElementById("startDate").value;
+        const rawStartTime = document.getElementById("startTime").value;
         arrivalPoint = document.getElementById("arrivalPoint").value.trim();
         vehicleNumber = document.getElementById("vehicleNumber").value.trim();
-        const rawReachDT = document.getElementById("reachDateTime").value;
+        const rawReachDate = document.getElementById("reachDate").value;
+        const rawReachTime = document.getElementById("reachTime").value;
 
-        if (!startLocation || !rawStartDT || !arrivalPoint || !rawReachDT) {
-          showStep2Error("Please complete all required arrival details (City, Dates/Times, and Arrival Point).");
+        if (!startLocation || !rawStartDate || !rawStartTime || !arrivalPoint || !rawReachDate || !rawReachTime) {
+          showStep2Error("Please complete all required arrival details (City, February 2027 Dates, Times, and Arrival Point).");
           return;
         }
-        startDateTime = formatDisplayDT(rawStartDT);
-        reachDateTime = formatDisplayDT(rawReachDT);
+        startDateTime = combineDateAndTime(rawStartDate, rawStartTime);
+        reachDateTime = combineDateAndTime(rawReachDate, rawReachTime);
       }
 
       const dropRequired = document.querySelector('input[name="dropRequired"]:checked').value;
@@ -1550,14 +1590,14 @@
       let dropLocation = "";
 
       if (dropRequired === "Yes") {
-        const rawRetDT = document.getElementById("returnDateTime").value;
+        const rawRetTime = document.getElementById("returnTime").value;
         dropLocation = document.getElementById("dropLocation").value.trim();
-        if (!rawRetDT || !dropLocation) {
-          showStep2Error("Please enter your Return Date/Pickup Time and Return Drop Location.");
+        if (!rawRetTime || !dropLocation) {
+          showStep2Error("Please enter your Return Pickup Time (on 26 Feb 2027) and Return Drop Location.");
           return;
         }
         returnPickup = "AAYANA Resort";
-        returnDateTime = formatDisplayDT(rawRetDT);
+        returnDateTime = combineDateAndTime("26 Feb 2027", rawRetTime);
       }
 
       if (!document.getElementById("whatsappConfirm").checked) {
