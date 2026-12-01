@@ -897,7 +897,6 @@
   </div>
 
   <script>
-    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4PBWTdeuvvT5ku2Qmi_lXIbikqsWChk_cYY8r1U3nIq5GUdsZan2aiQVri9vQFF8xDg/exec";
 
     // Dynamic countdown to 23 Feb 2027
@@ -968,7 +967,6 @@
       }
 
       if (attending === "no") {
-        // Log "Not Attending" directly and show "We'll miss you! 💔"
         const payload = {
           status: "Not Attending",
           phone: phone,
@@ -993,7 +991,6 @@
 
         await sendToSheet(payload, "screenSorry");
       } else {
-        // Proceed to Step 2 and auto-fill Guest 1 name
         renderGuestBlocks();
         const g1Input = document.getElementById("g1Name");
         if (g1Input && !g1Input.value.trim()) {
@@ -1007,7 +1004,6 @@
       const count = parseInt(document.getElementById("headCount").value, 10) || 1;
       const container = document.getElementById("guestsContainer");
 
-      // Preserve existing entered values before re-rendering
       const saved = {};
       for (let i = 1; i <= 4; i++) {
         saved[i] = {
@@ -1125,7 +1121,6 @@
       }
     }
 
-    // Compress image before converting to Base64 so mobile photos upload reliably
     function compressImageToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1345,12 +1340,18 @@
         if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")) {
           throw new Error("Missing Apps Script Web App URL");
         }
+
+        const formBody = new URLSearchParams();
+        Object.keys(payload).forEach(key => {
+          formBody.append(key, payload[key] ?? "");
+        });
+
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: formBody
         });
+
         document.getElementById("loadingOverlay").style.display = "none";
         showScreen(nextScreenId);
       } catch (err) {
