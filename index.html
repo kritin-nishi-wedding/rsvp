@@ -607,4 +607,126 @@
     const guestBadge = document.getElementById("guestBadge");
     const headCountInput = document.getElementById("headCount");
 
-    function
+    function updateGuestUI() {
+      const visibleCards = document.querySelectorAll(".guest-card:not(.hidden)");
+      const count = visibleCards.length;
+      headCountInput.value = count;
+      guestBadge.textContent = `Guests: ${count} / 4`;
+      addGuestBtn.classList.toggle("hidden", count >= 4);
+    }
+
+    addGuestBtn.addEventListener("click", () => {
+      const nextHidden = document.querySelector(".guest-card.hidden");
+      if (!nextHidden) return;
+      nextHidden.classList.remove("hidden");
+      nextHidden.querySelectorAll("input, select").forEach((el) => (el.required = true));
+      updateGuestUI();
+    });
+
+    window.removeGuest = function (num) {
+      const card = document.querySelector(`.guest-card[data-guest="${num}"]`);
+      if (!card) return;
+      card.classList.add("hidden");
+      card.querySelectorAll("input, select").forEach((el) => {
+        el.required = false;
+        el.value = "";
+      });
+      updateGuestUI();
+    };
+
+    // Travel Mode toggle (Train / Flight / By Road)
+    const stationField = document.getElementById("stationField");
+    const stationSelect = document.getElementById("stationSelect");
+    const airportField = document.getElementById("airportField");
+    const vehicleField = document.getElementById("vehicleField");
+    const vehicleLabel = document.getElementById("vehicleLabel");
+    const vehicleNumber = document.getElementById("vehicleNumber");
+    const arrivalPoint = document.getElementById("arrivalPoint");
+
+    document.querySelectorAll('input[name="travelMode"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        vehicleField.classList.remove("hidden");
+        if (radio.value === "Train") {
+          stationField.classList.remove("hidden");
+          airportField.classList.add("hidden");
+          stationSelect.required = true;
+          vehicleLabel.textContent = "Train Name / Number (Optional)";
+          vehicleNumber.placeholder = "Helps us track live delays";
+        } else if (radio.value === "Flight") {
+          stationField.classList.add("hidden");
+          airportField.classList.remove("hidden");
+          stationSelect.required = false;
+          stationSelect.value = "";
+          vehicleLabel.textContent = "Flight Number (Optional)";
+          vehicleNumber.placeholder = "Helps us track live delays";
+        } else {
+          stationField.classList.add("hidden");
+          airportField.classList.add("hidden");
+          stationSelect.required = false;
+          stationSelect.value = "";
+          vehicleLabel.textContent = "Vehicle / Bus Details (Optional)";
+          vehicleNumber.placeholder = "e.g., Car number or Bus operator";
+        }
+      });
+    });
+
+    // Submit handler
+    const form = document.getElementById("rsvpForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const thankYou = document.getElementById("thankYou");
+    const resetBtn = document.getElementById("resetBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const selectedMode = document.querySelector('input[name="travelMode"]:checked').value;
+      if (selectedMode === "Train") {
+        arrivalPoint.value = stationSelect.value;
+      } else if (selectedMode === "Flight") {
+        arrivalPoint.value = "Rajiv Gandhi International Airport (HYD)";
+      } else {
+        arrivalPoint.value = "By Road (Direct)";
+      }
+
+      document.getElementById("startDateTime").value =
+        `${document.getElementById("startDate").value}, ${formatTime12h(document.getElementById("startTime").value)}`;
+      document.getElementById("reachDateTime").value =
+        `${document.getElementById("reachDate").value}, ${formatTime12h(document.getElementById("reachTime").value)}`;
+      document.getElementById("returnDateTime").value =
+        `${document.getElementById("returnDate").value}, ${formatTime12h(document.getElementById("returnTime").value)}`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const params = new URLSearchParams(new FormData(form));
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: params
+        });
+        form.style.display = "none";
+        thankYou.style.display = "block";
+      } catch (err) {
+        alert("Could not submit right now. Please check your internet and try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Travel Details";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      [2, 3, 4].forEach((n) => removeGuest(n));
+      planNote.classList.add("hidden");
+      stationField.classList.add("hidden");
+      airportField.classList.add("hidden");
+      vehicleField.classList.add("hidden");
+      stationSelect.required = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Travel Details";
+      thankYou.style.display = "none";
+      form.style.display = "block";
+    });
+  </script>
+</body>
+</html>
