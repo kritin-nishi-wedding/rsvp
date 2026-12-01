@@ -165,13 +165,19 @@
       gap: 10px;
     }
 
+    .toggle-group-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .toggle-option { position: relative; }
     .toggle-option input { position: absolute; opacity: 0; pointer-events: none; }
 
     .toggle-option span {
       display: block;
       text-align: center;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border: 1.5px solid #d5dcd8;
       border-radius: 10px;
       font-weight: 500;
@@ -487,7 +493,7 @@
 
       <div class="field">
         <label>Mode of Travel *</label>
-        <div class="toggle-group">
+        <div class="toggle-group-3">
           <label class="toggle-option">
             <input type="radio" name="travelMode" value="Train" required />
             <span>Train</span>
@@ -495,6 +501,10 @@
           <label class="toggle-option">
             <input type="radio" name="travelMode" value="Flight" required />
             <span>Flight</span>
+          </label>
+          <label class="toggle-option">
+            <input type="radio" name="travelMode" value="By Road" required />
+            <span>By Road</span>
           </label>
         </div>
       </div>
@@ -597,112 +607,4 @@
     const guestBadge = document.getElementById("guestBadge");
     const headCountInput = document.getElementById("headCount");
 
-    function updateGuestUI() {
-      const visibleCards = document.querySelectorAll(".guest-card:not(.hidden)");
-      const count = visibleCards.length;
-      headCountInput.value = count;
-      guestBadge.textContent = `Guests: ${count} / 4`;
-      addGuestBtn.classList.toggle("hidden", count >= 4);
-    }
-
-    addGuestBtn.addEventListener("click", () => {
-      const nextHidden = document.querySelector(".guest-card.hidden");
-      if (!nextHidden) return;
-      nextHidden.classList.remove("hidden");
-      nextHidden.querySelectorAll("input, select").forEach((el) => (el.required = true));
-      updateGuestUI();
-    });
-
-    window.removeGuest = function (num) {
-      const card = document.querySelector(`.guest-card[data-guest="${num}"]`);
-      if (!card) return;
-      card.classList.add("hidden");
-      card.querySelectorAll("input, select").forEach((el) => {
-        el.required = false;
-        el.value = "";
-      });
-      updateGuestUI();
-    };
-
-    // Travel Mode toggle
-    const stationField = document.getElementById("stationField");
-    const stationSelect = document.getElementById("stationSelect");
-    const airportField = document.getElementById("airportField");
-    const vehicleField = document.getElementById("vehicleField");
-    const vehicleLabel = document.getElementById("vehicleLabel");
-    const arrivalPoint = document.getElementById("arrivalPoint");
-
-    document.querySelectorAll('input[name="travelMode"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        vehicleField.classList.remove("hidden");
-        if (radio.value === "Train") {
-          stationField.classList.remove("hidden");
-          airportField.classList.add("hidden");
-          stationSelect.required = true;
-          vehicleLabel.textContent = "Train Name / Number (Optional)";
-        } else {
-          stationField.classList.add("hidden");
-          airportField.classList.remove("hidden");
-          stationSelect.required = false;
-          stationSelect.value = "";
-          vehicleLabel.textContent = "Flight Number (Optional)";
-        }
-      });
-    });
-
-    // Submit handler
-    const form = document.getElementById("rsvpForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const thankYou = document.getElementById("thankYou");
-    const resetBtn = document.getElementById("resetBtn");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const selectedMode = document.querySelector('input[name="travelMode"]:checked').value;
-      arrivalPoint.value = selectedMode === "Train"
-        ? stationSelect.value
-        : "Rajiv Gandhi International Airport (HYD)";
-
-      document.getElementById("startDateTime").value =
-        `${document.getElementById("startDate").value}, ${formatTime12h(document.getElementById("startTime").value)}`;
-      document.getElementById("reachDateTime").value =
-        `${document.getElementById("reachDate").value}, ${formatTime12h(document.getElementById("reachTime").value)}`;
-      document.getElementById("returnDateTime").value =
-        `${document.getElementById("returnDate").value}, ${formatTime12h(document.getElementById("returnTime").value)}`;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting...";
-
-      try {
-        const params = new URLSearchParams(new FormData(form));
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: params
-        });
-        form.style.display = "none";
-        thankYou.style.display = "block";
-      } catch (err) {
-        alert("Could not submit right now. Please check your internet and try again.");
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Travel Details";
-      }
-    });
-
-    resetBtn.addEventListener("click", () => {
-      form.reset();
-      [2, 3, 4].forEach((n) => removeGuest(n));
-      planNote.classList.add("hidden");
-      stationField.classList.add("hidden");
-      airportField.classList.add("hidden");
-      vehicleField.classList.add("hidden");
-      stationSelect.required = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Travel Details";
-      thankYou.style.display = "none";
-      form.style.display = "block";
-    });
-  </script>
-</body>
-</html>
+    function
