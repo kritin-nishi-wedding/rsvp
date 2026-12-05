@@ -1305,11 +1305,12 @@
         errBox.style.display = "block";
         return;
       }
-      if (!/^[0-9]{10}$/.test(phone)) {
-        errBox.textContent = "Please enter a valid 10-digit Mobile / WhatsApp number.";
-        errBox.style.display = "block";
-        return;
-      }
+    const digitsOnly = phone.replace(/[^0-9]/g, "");
+   if (!((phone.startsWith("+") && digitsOnly.length >= 10 && digitsOnly.length <= 15) || (digitsOnly.length >= 11 && digitsOnly.length <= 15))) {
+     errBox.textContent = "Please include your country code with your Mobile / WhatsApp number (e.g. +91 9876543210).";
+     errBox.style.display = "block";
+     return;
+   }
 
       if (attending === "no") {
         const payload = {
